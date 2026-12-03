@@ -72,6 +72,4 @@ Segment definitions: At risk is recency score 3 (59-188 days since last order). 
 
 ![Share of customers vs share of revenue by segment](images/segments.png)
 
-![Share of customers vs share of revenue by segment](images/segments.png)
-
 **Reading the chart:** Champions are the only segment whose revenue share (68.7%) is far above its customer share (23.9%). Lost or low value is the opposite: 40.0% of customers but only 13.0% of revenue. Retention effort is best spent on keeping Champions and winning back valuable At risk customers, not on re-engaging every churned customer equally.

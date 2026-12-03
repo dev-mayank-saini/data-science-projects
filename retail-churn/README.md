@@ -76,6 +76,8 @@ Segment definitions: At risk is recency score 3 (59-188 days since last order). 
 
 ![Share of customers vs share of revenue by segment](images/segments.png)
 
+![Share of customers vs share of revenue by segment](images/segments.png)
+
 **Reading the chart:** Champions are the only segment whose revenue share (68.7%) is far above its customer share (23.9%). Lost or low value is the opposite: 40.0% of customers but only 13.0% of revenue. Retention effort is best spent on keeping Champions and winning back valuable At risk customers, not on re-engaging every churned customer equally.
 
 ## Win-back opportunity
@@ -91,3 +93,6 @@ Customers with R scores 1-3 were split by value ("high value" = frequency score 
 - 596 lapsed high-value customers (10.1% of customers) generated about 2.58M, roughly 14.6% of total revenue. The other 2,932 lapsed customers generated about 2.01M.
 - Recommendation: put win-back effort first into the 393 high-value At risk customers, who last bought 59-188 days ago, and second into the 203 high-value Lost customers. Offer to the rest of the lapsed base should be low-cost or automated.
 - Limits: the dataset has no campaign or contact data, so this ranks who is worth targeting. It does not estimate how many would respond. The data covers one UK-based online retailer from Dec 2009 to Dec 2011, and many customers are likely wholesale buyers.
+
+## SQL files
+The `sql/` folder holds the queries for cohort retention, RFM scoring and segmentation. The data cleaning and customer summary steps are described in the sections above.

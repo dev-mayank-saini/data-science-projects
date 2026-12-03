@@ -7,7 +7,7 @@ Why are customers churning, and which segment should the business worry about mo
 UCI Online Retail II: 1,067,371 transactions from a UK online retailer, 1 Dec 2009 to 9 Dec 2011.
 
 ## Tools
-PostgreSQL, Python (pandas, SQLAlchemy), Power BI or Tableau.
+PostgreSQL, Python (pandas, SQLAlchemy, matplotlib).
 
 ## Data cleaning
 Removed 261,822 of 1,067,371 rows (about 24.5%), leaving 805,549 rows and 5,878 customers.
@@ -25,7 +25,11 @@ A customer is churned if they made no purchase in the 90 days before the snapsho
 - The result doesn't change much with the cutoff, so the 90-day choice is stable.
 
 ## Findings
-To be added.
+- Half of customers (50.9%) are churned under a 90-day definition, and the result is stable across 90, 120 and 147-day cutoffs.
+- Revenue is concentrated: Champions are 23.9% of customers and 68.7% of revenue.
+- Only about 22-24% of a cohort buys in any given month after the first, and this stays flat out to 12 months, so the main problem is turning first-time buyers into repeat buyers.
+- 596 lapsed high-value customers generated about 14.6% of revenue and are the best win-back target.
+Details are in the sections below.
 
 ## Cohort retention
 Customers are grouped by the month of their first purchase. Retention is the share of each cohort that buys again N months later, averaged across cohorts that are old enough to be measured.
@@ -73,3 +77,17 @@ Segment definitions: At risk is recency score 3 (59-188 days since last order). 
 ![Share of customers vs share of revenue by segment](images/segments.png)
 
 **Reading the chart:** Champions are the only segment whose revenue share (68.7%) is far above its customer share (23.9%). Lost or low value is the opposite: 40.0% of customers but only 13.0% of revenue. Retention effort is best spent on keeping Champions and winning back valuable At risk customers, not on re-engaging every churned customer equally.
+
+## Win-back opportunity
+Customers with R scores 1-3 were split by value ("high value" = frequency score 4-5 and monetary score 4-5).
+
+| Segment | Value tier | Customers | Revenue | Avg revenue per customer |
+|---|---|---|---|---|
+| At risk | High value | 393 | 1,614,767 | 4,109 |
+| At risk | Other | 783 | 680,188 | 869 |
+| Lost or low value | High value | 203 | 970,135 | 4,779 |
+| Lost or low value | Other | 2,149 | 1,333,487 | 621 |
+
+- 596 lapsed high-value customers (10.1% of customers) generated about 2.58M, roughly 14.6% of total revenue. The other 2,932 lapsed customers generated about 2.01M.
+- Recommendation: put win-back effort first into the 393 high-value At risk customers, who last bought 59-188 days ago, and second into the 203 high-value Lost customers. Offer to the rest of the lapsed base should be low-cost or automated.
+- Limits: the dataset has no campaign or contact data, so this ranks who is worth targeting. It does not estimate how many would respond. The data covers one UK-based online retailer from Dec 2009 to Dec 2011, and many customers are likely wholesale buyers.

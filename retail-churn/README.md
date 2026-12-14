@@ -3,11 +3,14 @@
 ## Business question
 Why are customers churning, and which segment should the business worry about most?
 
+## Live dashboard
+[Retail churn dashboard on Tableau Public](https://public.tableau.com/app/profile/mayank.saini2678/viz/Retailchurndashboard/Retailchurndashboard)
+
 ## Data
 UCI Online Retail II: 1,067,371 transactions from a UK online retailer, 1 Dec 2009 to 9 Dec 2011.
 
 ## Tools
-PostgreSQL, Python (pandas, SQLAlchemy, matplotlib).
+PostgreSQL, Python (pandas, SQLAlchemy, matplotlib), Tableau Public.
 
 ## Data cleaning
 Removed 261,822 of 1,067,371 rows (about 24.5%), leaving 805,549 rows and 5,878 customers.
@@ -73,8 +76,6 @@ Key findings:
 - Frequency is skewed: 1,623 customers placed only 1 order, while the top customer placed 398.
 
 Segment definitions: At risk is recency score 3 (59-188 days since last order). Lost or low value is recency scores 1-2 (190+ days). Both include customers of every frequency, so the Lost group also contains formerly frequent buyers.
-
-![Share of customers vs share of revenue by segment](images/segments.png)
 
 ![Share of customers vs share of revenue by segment](images/segments.png)
 

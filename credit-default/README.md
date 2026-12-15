@@ -35,5 +35,23 @@ Groups with 4 or more months of delay have 76 clients or fewer, so their rates a
 
 Default rate by education (after cleaning): graduate school 19.2%, university 23.7%, high school 25.2%, others 7.1%.
 
+## Feature engineering
+`sql/02_features.sql` builds the `features` table from `clean_clients` with five added columns: credit utilisation (September bill / credit limit), number of late months out of six, worst delay, average bill, and total payments / total bills.
+
+The number of late months separates risk clearly. Clients never late defaulted at 11.7%, and clients late in all six months defaulted at 70.3%.
+
+| Months late (of 6) | Clients | Default rate |
+|---|---|---|
+| 0 | 19,931 | 11.7% |
+| 1 | 4,426 | 29.8% |
+| 2 | 1,899 | 38.8% |
+| 3 | 1,154 | 50.9% |
+| 4 | 951 | 57.3% |
+| 5 | 298 | 57.4% |
+| 6 | 1,341 | 70.3% |
+
+The undefined education codes (0, 5, 6) have default rates close to the documented "others" code (5.7% for code 4), apart from code 6, which has only 51 clients. This supports grouping them together.
+
 ## SQL files
 - `sql/01_clean_clients.sql`: builds `clean_clients` from `raw_clients`.
+- `sql/02_features.sql`: builds `features` from `clean_clients`.

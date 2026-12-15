@@ -12,7 +12,7 @@ UCI "Default of Credit Card Clients": 30,000 credit card clients from Taiwan, wi
 PostgreSQL, Python (pandas, SQLAlchemy, scikit-learn, matplotlib).
 
 ## Status
-Work in progress. Data loading, cleaning and first exploration are done. Feature engineering, modelling and evaluation are next.
+Baseline modelling and threshold analysis are complete.
 
 ## Data cleaning
 The raw table `raw_clients` is kept untouched. The cleaned table `clean_clients` is built in `sql/01_clean_clients.sql`.
@@ -52,6 +52,45 @@ The number of late months separates risk clearly. Clients never late defaulted a
 
 The undefined education codes (0, 5, 6) have default rates close to the documented "others" code (5.7% for code 4), apart from code 6, which has only 51 clients. This supports grouping them together.
 
+## Modelling
+80/20 train/test split, stratified so both sets keep the 22.1% default rate (24,000 train rows, 6,000 test rows). Accuracy is not used, because predicting "no default" for everyone scores 77.9%.
+
+| Model | ROC-AUC | Avg precision | Recall (defaulters) | Precision |
+|---|---|---|---|---|
+| September repayment status alone | 0.676 | n/a | n/a | n/a |
+| Logistic regression (balanced classes) | 0.744 | 0.501 | 60.6% | 44.0% |
+| Gradient boosting | 0.782 | 0.561 | 36.5% | 67.0% |
+
+![ROC curves on the test set](images/roc_baseline.png)
+
+## Choosing a threshold
+Lowering the cutoff on gradient boosting catches more defaulters but flags more clients who would have paid.
+
+| Threshold | Clients flagged | Recall | Precision | F1 |
+|---|---|---|---|---|
+| 0.15 | 47.3% | 77.3% | 36.1% | 0.492 |
+| 0.20 | 33.5% | 65.8% | 43.4% | 0.523 |
+| 0.25 | 26.5% | 59.9% | 49.9% | 0.545 |
+| 0.30 | 22.4% | 54.6% | 53.9% | 0.542 |
+| 0.35 | 18.6% | 48.8% | 58.1% | 0.531 |
+| 0.40 | 15.6% | 43.7% | 62.0% | 0.513 |
+| 0.50 | 12.1% | 36.5% | 67.0% | 0.473 |
+
+F1 peaks at thresholds 0.25 to 0.30. At 0.25, gradient boosting reaches about the same recall as the balanced logistic regression (59.9% vs 60.6%) with higher precision (49.9% vs 44.0%). The right cutoff depends on the cost of a missed default versus a wrongly flagged client, which this dataset does not include.
+
+## Most important features
+Measured by how much test ROC-AUC drops when a feature is shuffled: `pay_1` (0.049), `months_late` (0.029), `utilization_1` (0.011), `avg_bill` (0.010). Two of the top three were engineered in SQL.
+
+![Top 10 features](images/feature_importance.png)
+
+Importance is shared between correlated features such as `avg_bill` and `bill_amt1`, so lower ranks are approximate.
+
+## Limits
+- The data covers one Taiwanese card issuer from April to September 2005.
+- Results come from a single train/test split, not cross-validation, and the models use default settings without tuning.
+- There is no cost data, so the threshold is a trade-off to be set by the business, not a single correct answer.
+
 ## SQL files
 - `sql/01_clean_clients.sql`: builds `clean_clients` from `raw_clients`.
 - `sql/02_features.sql`: builds `features` from `clean_clients`.
+\n\n## Python scripts\n- `src/01_baseline_models.py`: split, baseline models and ROC plot.\n- `src/02_threshold_and_importance.py`: threshold table and feature importance.\n

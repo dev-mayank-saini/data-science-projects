@@ -93,4 +93,7 @@ Importance is shared between correlated features such as `avg_bill` and `bill_am
 ## SQL files
 - `sql/01_clean_clients.sql`: builds `clean_clients` from `raw_clients`.
 - `sql/02_features.sql`: builds `features` from `clean_clients`.
-\n\n## Python scripts\n- `src/01_baseline_models.py`: split, baseline models and ROC plot.\n- `src/02_threshold_and_importance.py`: threshold table and feature importance.\n
+
+## Python scripts
+- `src/01_baseline_models.py`: split, baseline models and ROC plot.
+- `src/02_threshold_and_importance.py`: threshold table and feature importance.

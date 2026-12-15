@@ -6,6 +6,8 @@ Why are customers churning, and which segment should the business worry about mo
 ## Live dashboard
 [Retail churn dashboard on Tableau Public](https://public.tableau.com/app/profile/mayank.saini2678/viz/Retailchurndashboard/Retailchurndashboard)
 
+![Retail churn dashboard](images/dashboard.png)
+
 ## Data
 UCI Online Retail II: 1,067,371 transactions from a UK online retailer, 1 Dec 2009 to 9 Dec 2011.
 
